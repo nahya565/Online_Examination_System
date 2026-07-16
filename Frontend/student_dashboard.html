@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - ExamPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fa-solid fa-graduation-cap"></i> ExamPro
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="exams.html" class="nav-link">Exams</a></li>
+                <li><a href="student_dashboard.html" class="nav-link active" id="nav-dash-link">Dashboard</a></li>
+                <li><a href="#" class="nav-link" onclick="logoutUser()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main>
+        <!-- Header Info -->
+        <div class="glass-card" style="margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+            <div>
+                <h1 style="font-size: 2rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" id="student-welcome-title">Welcome, Student!</h1>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem;" id="student-college-display">College: ...</p>
+            </div>
+            <div style="display: flex; gap: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
+                <span><i class="fa-solid fa-envelope" style="color: var(--accent-blue);"></i> <span id="student-email-display">...</span></span>
+                <span><i class="fa-solid fa-phone" style="color: var(--accent-blue);"></i> <span id="student-phone-display">...</span></span>
+            </div>
+        </div>
+
+        <!-- Statistics Row -->
+        <div class="stats-row">
+            <div class="glass-card stat-card">
+                <div class="stat-val" id="stat-registered-count">0</div>
+                <div class="stat-label">Total Exams</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-val" id="stat-completed-count" style="background: var(--gradient-success); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">0</div>
+                <div class="stat-label">Completed Exams</div>
+            </div>
+            <div class="glass-card stat-card">
+                <div class="stat-val" id="stat-pending-count" style="background: var(--gradient-danger); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">0</div>
+                <div class="stat-label">Pending Exams</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content Grid -->
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+            <!-- Completed Exam Results Table -->
+            <section class="glass-card">
+                <h3 style="font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fa-solid fa-circle-check" style="color: #96c93d;"></i> My Examination Results
+                </h3>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Result ID</th>
+                                <th>Exam Title</th>
+                                <th>Total Marks</th>
+                                <th>Obtained Marks</th>
+                                <th>Percentage</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-results-tbody">
+                            <!-- Dynamically loaded -->
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-secondary); padding: 2rem;">
+                                    Loading your performance history...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Pending Exams Section -->
+            <section class="glass-card">
+                <h3 style="font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fa-solid fa-hourglass-half" style="color: #ff4b2b;"></i> Pending Assessments
+                </h3>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Exam ID</th>
+                                <th>Title</th>
+                                <th>Subject</th>
+                                <th>Duration</th>
+                                <th>Total Marks</th>
+                                <th>Exam Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-pending-tbody">
+                            <!-- Dynamically loaded -->
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: var(--text-secondary); padding: 2rem;">
+                                    Checking pending exams...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ExamPro Online Examination System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

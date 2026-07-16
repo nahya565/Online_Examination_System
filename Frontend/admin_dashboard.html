@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ExamPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-logo">
+                <i class="fa-solid fa-user-shield"></i> ExamPro Admin
+            </span>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">View Portal</a></li>
+                <li><a href="#" class="nav-link" onclick="logoutUser()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main style="max-width: 1300px;">
+        <div class="admin-layout">
+            <!-- Sidebar Navigation -->
+            <div class="admin-sidebar glass-card" style="padding: 1.25rem;">
+                <h3 style="font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; padding: 0.5rem 0.75rem;">Management</h3>
+                
+                <div class="admin-nav-item active" onclick="switchAdminTab('students')" id="tab-students">
+                    <i class="fa-solid fa-user-graduate"></i> Students
+                </div>
+                <div class="admin-nav-item" onclick="switchAdminTab('exams')" id="tab-exams">
+                    <i class="fa-solid fa-file-invoice"></i> Examinations
+                </div>
+                <div class="admin-nav-item" onclick="switchAdminTab('questions')" id="tab-questions">
+                    <i class="fa-solid fa-circle-question"></i> Questions
+                </div>
+                <div class="admin-nav-item" onclick="switchAdminTab('submissions')" id="tab-submissions">
+                    <i class="fa-solid fa-paper-plane"></i> Submissions
+                </div>
+                <div class="admin-nav-item" onclick="switchAdminTab('results')" id="tab-results">
+                    <i class="fa-solid fa-square-poll-vertical"></i> Results
+                </div>
+            </div>
+
+            <!-- Content Panel -->
+            <div class="admin-panel glass-card" style="padding: 2rem;">
+                
+                <!-- 1. Students Panel -->
+                <div class="admin-content-section" id="section-students">
+                    <div class="admin-panel-header">
+                        <h2>Manage Students</h2>
+                        <button class="btn btn-primary" onclick="openAddStudentModal()">
+                            <i class="fa-solid fa-user-plus"></i> Add Student
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Full Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>College</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-students-tbody">
+                                <!-- Loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. Examinations Panel -->
+                <div class="admin-content-section" id="section-exams" style="display:none;">
+                    <div class="admin-panel-header">
+                        <h2>Manage Examinations</h2>
+                        <button class="btn btn-primary" onclick="openAddExamModal()">
+                            <i class="fa-solid fa-plus"></i> Create Exam
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Subject</th>
+                                    <th>Duration</th>
+                                    <th>Marks</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-exams-tbody">
+                                <!-- Loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3. Questions Panel -->
+                <div class="admin-content-section" id="section-questions" style="display:none;">
+                    <div class="admin-panel-header">
+                        <h2>Manage Questions</h2>
+                        <button class="btn btn-primary" onclick="openAddQuestionModal()">
+                            <i class="fa-solid fa-circle-plus"></i> Add Question
+                        </button>
+                    </div>
+                    <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: center;">
+                        <span style="font-size: 0.9rem; color: var(--text-secondary);">Filter by Exam:</span>
+                        <select class="form-control" id="question-filter-select" style="max-width: 300px;" onchange="loadAdminQuestions()">
+                            <option value="">All Exams</option>
+                        </select>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Exam Title</th>
+                                    <th>Question</th>
+                                    <th>Options</th>
+                                    <th>Correct</th>
+                                    <th>Marks</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-questions-tbody">
+                                <!-- Loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 4. Submissions Panel -->
+                <div class="admin-content-section" id="section-submissions" style="display:none;">
+                    <div class="admin-panel-header">
+                        <h2>Exam Submissions</h2>
+                        <button class="btn btn-primary" onclick="openAddSubmissionModal()">
+                            <i class="fa-solid fa-plus"></i> Add Record
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student Name</th>
+                                    <th>Exam Title</th>
+                                    <th>Answers</th>
+                                    <th>Score</th>
+                                    <th>Submitted At</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-submissions-tbody">
+                                <!-- Loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 5. Results Panel -->
+                <div class="admin-content-section" id="section-results" style="display:none;">
+                    <div class="admin-panel-header">
+                        <h2>Examination Results</h2>
+                        <button class="btn btn-primary" onclick="openAddResultModal()">
+                            <i class="fa-solid fa-plus"></i> Add Result Record
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student Name</th>
+                                    <th>Exam Title</th>
+                                    <th>Total</th>
+                                    <th>Obtained</th>
+                                    <th>%</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-results-tbody">
+                                <!-- Loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         CRUD Modal Containers
+         ========================================== -->
+
+    <!-- Student Modal -->
+    <div class="modal" id="student-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('student-modal')">&times;</span>
+            <h3 class="modal-title" id="student-modal-title">Add Student</h3>
+            <form id="student-modal-form" onsubmit="saveStudent(event)">
+                <input type="hidden" id="form-student-action" value="add">
+                
+                <div class="form-group">
+                    <label for="form-student-id" class="form-label">Student ID</label>
+                    <input type="number" id="form-student-id" class="form-control" placeholder="Leave empty for auto-increment">
+                </div>
+                <div class="form-group">
+                    <label for="form-student-name" class="form-label">Full Name</label>
+                    <input type="text" id="form-student-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-student-email" class="form-label">Email</label>
+                    <input type="email" id="form-student-email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-student-phone" class="form-label">Phone</label>
+                    <input type="text" id="form-student-phone" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="form-student-college" class="form-label">College</label>
+                    <input type="text" id="form-student-college" class="form-control">
+                </div>
+                <div class="form-group" id="form-student-pass-container">
+                    <label for="form-student-pass" class="form-label">Password</label>
+                    <input type="password" id="form-student-pass" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 1rem;">Save Student</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Exam Modal -->
+    <div class="modal" id="exam-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('exam-modal')">&times;</span>
+            <h3 class="modal-title" id="exam-modal-title">Create Exam</h3>
+            <form id="exam-modal-form" onsubmit="saveExam(event)">
+                <input type="hidden" id="form-exam-action" value="add">
+                
+                <div class="form-group">
+                    <label for="form-exam-id" class="form-label">Exam ID</label>
+                    <input type="number" id="form-exam-id" class="form-control" placeholder="Leave empty for auto-increment">
+                </div>
+                <div class="form-group">
+                    <label for="form-exam-title" class="form-label">Exam Title</label>
+                    <input type="text" id="form-exam-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-exam-subject" class="form-label">Subject</label>
+                    <input type="text" id="form-exam-subject" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-exam-duration" class="form-label">Duration (Minutes)</label>
+                    <input type="number" id="form-exam-duration" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-exam-marks" class="form-label">Total Marks</label>
+                    <input type="number" id="form-exam-marks" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-exam-date" class="form-label">Exam Date</label>
+                    <input type="date" id="form-exam-date" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 1rem;">Save Exam</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Question Modal -->
+    <div class="modal" id="question-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('question-modal')">&times;</span>
+            <h3 class="modal-title" id="question-modal-title">Add Question</h3>
+            <form id="question-modal-form" onsubmit="saveQuestion(event)">
+                <input type="hidden" id="form-question-action" value="add">
+                
+                <div class="form-group">
+                    <label for="form-question-id" class="form-label">Question ID</label>
+                    <input type="number" id="form-question-id" class="form-control" placeholder="Leave empty for auto-increment">
+                </div>
+                <div class="form-group">
+                    <label for="form-question-exam" class="form-label">Exam Title</label>
+                    <select id="form-question-exam" class="form-control" required>
+                        <!-- Filled dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="form-question-text" class="form-label">Question Text</label>
+                    <textarea id="form-question-text" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="form-question-a" class="form-label">Option A</label>
+                    <input type="text" id="form-question-a" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-question-b" class="form-label">Option B</label>
+                    <input type="text" id="form-question-b" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-question-c" class="form-label">Option C</label>
+                    <input type="text" id="form-question-c" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-question-d" class="form-label">Option D</label>
+                    <input type="text" id="form-question-d" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-question-correct" class="form-label">Correct Answer</label>
+                    <select id="form-question-correct" class="form-control" required>
+                        <option value="">Select Option</option>
+                        <!-- Values must map to option strings in script.js (or letter-resolved value) -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="form-question-marks" class="form-label">Marks</label>
+                    <input type="number" id="form-question-marks" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 1rem;">Save Question</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Submission Modal -->
+    <div class="modal" id="submission-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('submission-modal')">&times;</span>
+            <h3 class="modal-title" id="submission-modal-title">Add Submission</h3>
+            <form id="submission-modal-form" onsubmit="saveSubmission(event)">
+                <input type="hidden" id="form-submission-action" value="add">
+                
+                <div class="form-group">
+                    <label for="form-submission-id" class="form-label">Submission ID</label>
+                    <input type="number" id="form-submission-id" class="form-control" placeholder="Leave empty for auto-increment">
+                </div>
+                <div class="form-group">
+                    <label for="form-submission-student" class="form-label">Student Name</label>
+                    <select id="form-submission-student" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="form-submission-exam" class="form-label">Exam Title</label>
+                    <select id="form-submission-exam" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="form-submission-answers" class="form-label">Submitted Answers</label>
+                    <input type="text" id="form-submission-answers" class="form-control" placeholder="e.g. Q301:def,Q302:tuple" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-submission-score" class="form-label">Score</label>
+                    <input type="number" id="form-submission-score" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-submission-date" class="form-label">Submitted At</label>
+                    <input type="text" id="form-submission-date" class="form-control" placeholder="YYYY-MM-DD HH:MM:SS (Leave blank for current time)">
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 1rem;">Save Record</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div class="modal" id="result-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('result-modal')">&times;</span>
+            <h3 class="modal-title" id="result-modal-title">Add Result</h3>
+            <form id="result-modal-form" onsubmit="saveResult(event)">
+                <input type="hidden" id="form-result-action" value="add">
+                
+                <div class="form-group">
+                    <label for="form-result-id" class="form-label">Result ID</label>
+                    <input type="number" id="form-result-id" class="form-control" placeholder="Leave empty for auto-increment">
+                </div>
+                <div class="form-group">
+                    <label for="form-result-student" class="form-label">Student Name</label>
+                    <select id="form-result-student" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="form-result-exam" class="form-label">Exam Title</label>
+                    <select id="form-result-exam" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="form-result-total" class="form-label">Total Marks</label>
+                    <input type="number" id="form-result-total" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-result-obtained" class="form-label">Obtained Marks</label>
+                    <input type="number" id="form-result-obtained" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-result-pct" class="form-label">Percentage (%)</label>
+                    <input type="number" step="0.01" id="form-result-pct" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="form-result-status" class="form-label">Result Status</label>
+                    <select id="form-result-status" class="form-control" required>
+                        <option value="Pass">Pass</option>
+                        <option value="Fail">Fail</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 1rem;">Save Result</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ExamPro Online Examination System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

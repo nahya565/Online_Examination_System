@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Exams - ExamPro</title>
+    <meta name="description" content="Explore available online examinations on ExamPro. Challenge yourself and download certificate reports.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fa-solid fa-graduation-cap"></i> ExamPro
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="exams.html" class="nav-link active">Exams</a></li>
+                <li><a href="student_dashboard.html" class="nav-link" id="nav-dash-link" style="display:none;">Dashboard</a></li>
+                <li id="nav-auth-item">
+                    <a href="login.html" class="btn nav-btn">Login / Register</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main>
+        <div style="margin-bottom: 2rem;">
+            <h1 style="font-size: 2.2rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.5rem;">Examination Center</h1>
+            <p style="color: var(--text-secondary);">Browse the catalog of active tests and challenge your knowledge. Log in to start.</p>
+        </div>
+
+        <div class="quiz-container">
+            <!-- Left Side: Exams List -->
+            <div class="exams-column">
+                <div class="exams-grid" id="exams-list-grid">
+                    <!-- Dynamically populated via script.js -->
+                    <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                        <i class="fa-solid fa-spinner fa-spin" style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--accent-blue);"></i>
+                        <p>Loading available examinations...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Leaderboard Panel -->
+            <div class="quiz-sidebar-box glass-card">
+                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; color: var(--accent-blue);">
+                    <i class="fa-solid fa-trophy"></i> Leaderboard
+                </h3>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Top scoring candidates on ExamPro assessments.</p>
+                
+                <div class="leaderboard-list" id="leaderboard-container">
+                    <!-- Dynamically populated via script.js -->
+                    <div style="text-align: center; color: var(--text-muted); padding: 1rem 0;">
+                        No submissions recorded yet.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ExamPro Online Examination System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

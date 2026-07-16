@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - ExamPro</title>
+    <meta name="description" content="Register as a student on the ExamPro Online Examination System to take exams and verify results.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fa-solid fa-graduation-cap"></i> ExamPro
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="exams.html" class="nav-link">Exams</a></li>
+                <li><a href="login.html" class="btn nav-btn">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main style="display: flex; align-items: center; justify-content: center; min-height: 75vh;">
+        <div class="auth-wrapper">
+            <div class="glass-card">
+                <div class="auth-header">
+                    <h2>Create Account</h2>
+                    <p>Register to start your online examination journey</p>
+                </div>
+
+                <div id="register-error-msg" class="badge badge-danger" style="display:none; width: 100%; margin-bottom: 1rem; padding: 0.75rem; border-radius: 8px;">
+                    Registration failed. Please try again.
+                </div>
+
+                <form id="student-register-form">
+                    <div class="form-group">
+                        <label for="student_id" class="form-label">Student ID (Optional)</label>
+                        <input type="number" id="student_id" class="form-control" placeholder="e.g. 101 (Leave blank to auto-generate)">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="full_name" class="form-label">Full Name</label>
+                        <input type="text" id="full_name" class="form-control" placeholder="e.g. Rahul Sharma" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="e.g. 9876543210" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="college" class="form-label">College / Institution</label>
+                        <input type="text" id="college" class="form-control" placeholder="e.g. ABC Engineering College" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Minimum 6 characters" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        <i class="fa-solid fa-user-plus"></i> Register
+                    </button>
+                </form>
+
+                <div class="auth-footer">
+                    Already registered? <a href="login.html">Sign In here</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ExamPro Online Examination System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

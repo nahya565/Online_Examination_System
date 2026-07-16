@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamPro - Online Examination Portal</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Secure, fast, and feature-rich Online Examination System for students and educators. Practice tests, real-time results, and certifications.">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fa-solid fa-graduation-cap"></i> ExamPro
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="exams.html" class="nav-link">Exams</a></li>
+                <li><a href="student_dashboard.html" class="nav-link" id="nav-dash-link" style="display:none;">Dashboard</a></li>
+                <li id="nav-auth-item">
+                    <a href="login.html" class="btn nav-btn">Login / Register</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1 class="hero-title">Assess Your Skills Instantly With ExamPro</h1>
+            <p class="hero-subtitle">Educational institutions and organizations conducting assessments seamlessly. Get immediate results, detailed breakdown reports, and download verified scorecards.</p>
+            <div class="hero-cta" id="hero-cta-container">
+                <a href="exams.html" class="btn btn-primary"><i class="fa-solid fa-play"></i> Explore Available Exams</a>
+                <a href="register.html" class="btn btn-secondary" id="hero-register-btn">Student Sign Up</a>
+            </div>
+        </section>
+
+        <!-- About Exam Portal Section -->
+        <section class="glass-card" style="margin-bottom: 3rem;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2 style="font-size: 2rem; margin-bottom: 0.5rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Why Choose ExamPro?</h2>
+                <p style="color: var(--text-secondary);">Empowering students and educators through a modern examination experience.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3>Smart Proctored Timers</h3>
+                    <p>Exams feature standard countdown timers that automatically save and submit answers when time expires, ensuring strict test compliance.</p>
+                </div>
+                
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </div>
+                    <h3>Randomized Questioning</h3>
+                    <p>Promote integrity in assessments. The question order is randomized dynamically for each student taking the examination.</p>
+                </div>
+                
+                <div class="glass-card feature-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <h3>PDF Scorecards</h3>
+                    <p>Obtain instant performance verification with automatic status grading (Pass/Fail) and download detailed result certificates immediately.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Examinations Section -->
+        <section>
+            <div class="exams-header">
+                <h2>Featured Examinations</h2>
+                <a href="exams.html" style="color: var(--accent-blue); font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;">
+                    View All Exams <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="exams-grid" id="featured-exams-grid">
+                <!-- Dynamically loaded via script.js -->
+                <div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-secondary);">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <p>Loading featured examinations...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="nav-container" style="flex-direction: column; gap: 1rem;">
+            <p>&copy; 2026 ExamPro Online Examination System. All rights reserved.</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted);">Built for Educational Assessments &amp; Skills Testing using Django and SQLite.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

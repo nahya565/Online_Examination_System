@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Result - ExamPro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar (Hidden on Print) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fa-solid fa-graduation-cap"></i> ExamPro
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="exams.html" class="nav-link">Exams</a></li>
+                <li><a href="student_dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="#" class="nav-link" onclick="logoutUser()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main>
+        <!-- Print Title (Only visible during print mode) -->
+        <div class="print-title">
+            <i class="fa-solid fa-graduation-cap" style="font-size: 2.5rem; margin-bottom: 0.5rem;"></i>
+            <h2>ExamPro Examination Certificate</h2>
+            <hr style="width: 100px; margin: 1rem auto; border: 1px solid #333;">
+        </div>
+
+        <div class="result-card glass-card" id="result-card-container">
+            <h2 style="font-size: 2rem; margin-bottom: 0.5rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Assessment Report</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Verification of Exam Performance</p>
+
+            <div class="result-percentage-ring" id="result-ring">
+                <span class="result-pct" id="result-percentage">0%</span>
+                <span class="result-pct-label">Score</span>
+            </div>
+
+            <div class="result-msg" id="result-status-text">
+                Grading...
+            </div>
+
+            <div class="result-grid-info">
+                <div class="result-grid-item">
+                    Candidate Name
+                    <span id="result-student-name">...</span>
+                </div>
+                <div class="result-grid-item">
+                    Examination Title
+                    <span id="result-exam-title">...</span>
+                </div>
+                <div class="result-grid-item">
+                    Score Obtained
+                    <span id="result-obtained-marks">0 / 0</span>
+                </div>
+                <div class="result-grid-item">
+                    Passing Criteria
+                    <span>50% or above</span>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+                <button class="btn btn-secondary" onclick="window.location.href='student_dashboard.html'">
+                    <i class="fa-solid fa-gauge"></i> Go to Dashboard
+                </button>
+                <button class="btn btn-primary" onclick="window.print()">
+                    <i class="fa-solid fa-download"></i> Download PDF
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer style="margin-top: 4rem;">
+        <p>&copy; 2026 ExamPro Online Examination System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

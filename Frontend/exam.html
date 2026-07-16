@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Assessment - ExamPro</title>
+    <!-- Prevent caching of exam screens -->
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar (Minimal during exam to prevent distraction) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-logo">
+                <i class="fa-solid fa-graduation-cap"></i> ExamPro
+            </span>
+            <span class="nav-link" id="student-name-display" style="cursor: default;">
+                <i class="fa-solid fa-user"></i> Loading Student...
+            </span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main>
+        <div class="quiz-container">
+            <!-- Left Panel: Current Question -->
+            <div class="glass-card" style="padding: 2.5rem;">
+                <div class="quiz-header">
+                    <div>
+                        <h2 id="exam-title-display" style="font-size: 1.6rem; color: #fff;">Exam Title</h2>
+                        <p id="exam-subject-display" style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.2rem;">Subject: ...</p>
+                    </div>
+                    <span class="badge badge-info" id="question-marks-badge" style="font-size: 0.9rem;">
+                        Marks: 5
+                    </span>
+                </div>
+
+                <!-- Progress Visual -->
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                    <span id="question-index-label">Question 1 of 1</span>
+                    <span id="progress-percent-label">0% Complete</span>
+                </div>
+                <div class="quiz-progress-bar">
+                    <div class="quiz-progress-inner" id="exam-progress-bar"></div>
+                </div>
+
+                <!-- Active Question Container -->
+                <div class="quiz-question-box">
+                    <div class="quiz-question-text" id="question-text-container">
+                        Loading question...
+                    </div>
+                    
+                    <div class="quiz-options-list" id="question-options-container">
+                        <!-- Dynamically filled with options A, B, C, D -->
+                    </div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="quiz-controls">
+                    <button class="btn btn-secondary" id="btn-prev-question" onclick="prevQuestion()">
+                        <i class="fa-solid fa-angle-left"></i> Previous
+                    </button>
+                    
+                    <button class="btn btn-danger" id="btn-submit-exam" onclick="confirmSubmitExam()" style="display: none;">
+                        Submit Exam <i class="fa-solid fa-check"></i>
+                    </button>
+                    
+                    <button class="btn btn-primary" id="btn-next-question" onclick="nextQuestion()">
+                        Next <i class="fa-solid fa-angle-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Time and Navigation Grid -->
+            <div class="quiz-sidebar-box">
+                <!-- Countdown Timer -->
+                <div class="timer-box">
+                    <div class="timer-label"><i class="fa-solid fa-clock"></i> Time Remaining</div>
+                    <div class="timer-val" id="countdown-timer-val">00:00</div>
+                </div>
+
+                <!-- Question Selector -->
+                <div class="glass-card">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                        Questions Navigator
+                    </h3>
+                    <div class="question-nav-grid" id="question-nav-grid-container">
+                        <!-- Dynamically generated number bubbles -->
+                    </div>
+
+                    <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.8rem; color: var(--text-secondary);">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--accent-blue); display: inline-block;"></span> Active Question
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="width: 12px; height: 12px; border-radius: 3px; background: rgba(0, 176, 155, 0.15); border: 1px solid rgba(0, 176, 155, 0.4); display: inline-block;"></span> Answered Question
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Submit Confirmation Modal -->
+    <div class="modal" id="submit-confirm-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeSubmitModal()">&times;</span>
+            <h3 class="modal-title">Submit Examination?</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.5;">
+                Are you sure you want to end and submit your exam? You have answered <strong id="modal-answered-count" style="color:var(--accent-blue);">0</strong> out of <strong id="modal-total-count">0</strong> questions.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="closeSubmitModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitExamPayload()">Submit Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ExamPro Online Examination System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

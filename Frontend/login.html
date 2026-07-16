@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - ExamPro</title>
+    <meta name="description" content="Sign in to your ExamPro account to access your examination history and dashboard.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fa-solid fa-graduation-cap"></i> ExamPro
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="exams.html" class="nav-link">Exams</a></li>
+                <li><a href="register.html" class="btn nav-btn">Sign Up</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main style="display: flex; align-items: center; justify-content: center; min-height: 75vh;">
+        <div class="auth-wrapper">
+            <div class="glass-card">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Log in to access your dashboard and exams</p>
+                </div>
+
+                <!-- Mode Selector -->
+                <div class="tab-nav">
+                    <button type="button" class="tab-btn active" id="btn-mode-student" onclick="setLoginMode('student')">
+                        <i class="fa-solid fa-user-graduate"></i> Student
+                    </button>
+                    <button type="button" class="tab-btn" id="btn-mode-admin" onclick="setLoginMode('admin')">
+                        <i class="fa-solid fa-user-shield"></i> Administrator
+                    </button>
+                </div>
+
+                <div id="login-error-msg" class="badge badge-danger" style="display:none; width: 100%; margin-bottom: 1rem; padding: 0.75rem; border-radius: 8px;">
+                    Invalid email or password.
+                </div>
+
+                <form id="auth-login-form">
+                    <div class="form-group">
+                        <label for="login-email" class="form-label">Email Address</label>
+                        <input type="email" id="login-email" class="form-control" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password" class="form-label">Password</label>
+                        <input type="password" id="login-password" class="form-control" placeholder="Enter password" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        <i class="fa-solid fa-right-to-bracket"></i> Log In
+                    </button>
+                </form>
+
+                <div class="auth-footer" id="login-signup-prompt">
+                    New to ExamPro? <a href="register.html">Create an Account</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 ExamPro Online Examination System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
